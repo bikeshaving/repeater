@@ -1,7 +1,8 @@
 import { jsx } from "@b9g/crank/standalone";
 import { Root } from "../components/root.js";
 import { Sidebar } from "../components/sidebar.js";
-import { Marked } from "../components/marked.js";
+import { Marked } from "@b9g/crankdown";
+import { components } from "../components/marked-components.js";
 import { collectDocuments } from "../models/document.js";
 
 interface ViewProps {
@@ -36,7 +37,7 @@ export default async function Guide({ url }: ViewProps) {
       <div class="layout">
         <${Sidebar} docs=${docs} url=${url} />
         <main class="content" data-pagefind-body>
-          <${Marked} body=${doc.body} />
+          <${Marked} markdown=${doc.body} components=${components} />
         </main>
       </div>
     </${Root}>
