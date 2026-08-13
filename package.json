@@ -4,7 +4,7 @@
   "description": "The missing constructor function for creating safe async iterators",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/repeaterjs/repeater.git"
+    "url": "git+https://github.com/bikeshaving/repeater.git"
   },
   "license": "MIT",
   "type": "module",

@@ -18,7 +18,7 @@ export default function Home({ url }: ViewProps) {
         <p class="hero-tagline">The missing constructor for creating safe async iterators.</p>
         <div class="hero-actions">
           <a class="button" href="/docs/quickstart/">Get Started</a>
-          <a class="button button-ghost" href="https://github.com/repeaterjs/repeater">GitHub</a>
+          <a class="button button-ghost" href="https://github.com/bikeshaving/repeater">GitHub</a>
         </div>
         <pre class="hero-install"><code>npm install @repeaterjs/repeater</code></pre>
       </section>

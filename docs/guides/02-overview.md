@@ -9,7 +9,7 @@ title: Overview
 
 The `Repeater` object represents an asynchronous sequence of values. These values can be read using the methods found on the [async iterator interface](https://tc39.es/ecma262/#sec-asynciterator-interface). `Repeater.prototype.next` returns a promise which resolves to the next iteration result, and `Repeater.prototype.return` prematurely ends iteration. Repeaters are most useful when consumed via [`for await…of`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for-await...of) loops, which call and await the repeater’s `next` and `return` methods automatically.
 
-Repeaters are designed with the explicit goal of behaving exactly like async generator objects and contain no methods or properties not found on async iterator interface. If you discover a discrepancy between repeaters and async generators, please [open an issue](https://github.com/repeaterjs/repeater/issues/new).
+Repeaters are designed with the explicit goal of behaving exactly like async generator objects and contain no methods or properties not found on async iterator interface. If you discover a discrepancy between repeaters and async generators, please [open an issue](https://github.com/bikeshaving/repeater/issues/new).
 
 ## Creating repeaters
 

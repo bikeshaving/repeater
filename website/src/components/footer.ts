@@ -4,7 +4,7 @@ export function Footer() {
   return jsx`
     <footer class="footer">
       <div>
-        <a href="https://github.com/repeaterjs/repeater">GitHub</a>
+        <a href="https://github.com/bikeshaving/repeater">GitHub</a>
         <a href="https://www.npmjs.com/package/@repeaterjs/repeater">NPM</a>
         <a href="/docs/quickstart/">Docs</a>
       </div>

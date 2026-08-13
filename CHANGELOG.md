@@ -85,13 +85,13 @@ This release overhauls the `push` and `stop` promises and the `return` and `thro
 ### Changed
 - Previously, the n-th call to `push` resolved to the value passed to the n-th call to `Repeater.prototype.next`. This was inaccurate insofar as async generators resume the n-th `yield` with the value passed to the n+1-th call to `next`. Additionally, async generators completely ignore the first value passed to `next` entirely. The former behavior of repeaters was confusing insofar as the first call to `push` would always resolve immediately, because `push` could not be called until `next` was called for the first time. In 3.0, the behavior has now been changed so that the n-th call to `push` resolves to the n+1-th call to `next`.
 
-  For the most part, code which awaits `push` will work as expected, except when the code relied on the first call to `push` resolving immediately. To make sure you’re not relying on the old behavior of `push`, you should make sure that you await push at the bottom of loops, rather than the top. [See the changes to `timers`](https://github.com/repeaterjs/repeater/pull/37/files#diff-3a96d0916b4599004af38c4a0cedb249L94-R113) as an example.
+  For the most part, code which awaits `push` will work as expected, except when the code relied on the first call to `push` resolving immediately. To make sure you’re not relying on the old behavior of `push`, you should make sure that you await push at the bottom of loops, rather than the top. [See the changes to `timers`](https://github.com/bikeshaving/repeater/pull/37/files#diff-3a96d0916b4599004af38c4a0cedb249L94-R113) as an example.
 
-- Calling `Repeater.prototype.throw` will now cause the previous `push` call to reject, rather than simply stopping the repeater and throwing the error. This means errors thrown into repeaters are now recoverable. If you call push without awaiting or calling `then/catch` on the returned promise and then call the `throw` method, the repeater will rethrow the error, preserving the previous behavior. However, if you await `push` or otherwise call the `then` or `catch` methods, it becomes your responsibility to handle errors thrown in via `throw` and stop the repeater. [#43](https://github.com/repeaterjs/repeater/pull/43)
+- Calling `Repeater.prototype.throw` will now cause the previous `push` call to reject, rather than simply stopping the repeater and throwing the error. This means errors thrown into repeaters are now recoverable. If you call push without awaiting or calling `then/catch` on the returned promise and then call the `throw` method, the repeater will rethrow the error, preserving the previous behavior. However, if you await `push` or otherwise call the `then` or `catch` methods, it becomes your responsibility to handle errors thrown in via `throw` and stop the repeater. [#43](https://github.com/bikeshaving/repeater/pull/43)
 
-- The `stop` promise no longer resolves to the value passed to `Repeater.prototype.return`. Instead, it consistently fulfills to `undefined` when the repeater is stopped. Additionally, calling `Repeater.prototype.return` will return a result whose value is always whatever was passed to `return`. In the case of premature returns, the return value of the executor is ignored unless it throws an error. [#41](https://github.com/repeaterjs/repeater/pull/41)
+- The `stop` promise no longer resolves to the value passed to `Repeater.prototype.return`. Instead, it consistently fulfills to `undefined` when the repeater is stopped. Additionally, calling `Repeater.prototype.return` will return a result whose value is always whatever was passed to `return`. In the case of premature returns, the return value of the executor is ignored unless it throws an error. [#41](https://github.com/bikeshaving/repeater/pull/41)
 
-  This change was made because there is no way with async generators to inspect the value passed to return from within the async generator. Additionally, the only way to modify the result returned from the `return` method would be to put a `return` statement in a `finally` block within the async generator, which is typically considered to be a bad practice. Repeaters now uniformly return the value passed to the `return` method. See [#40](https://github.com/repeaterjs/repeater/issues/40) for a longer explanation for why we made this change.
+  This change was made because there is no way with async generators to inspect the value passed to return from within the async generator. Additionally, the only way to modify the result returned from the `return` method would be to put a `return` statement in a `finally` block within the async generator, which is typically considered to be a bad practice. Repeaters now uniformly return the value passed to the `return` method. See [#40](https://github.com/bikeshaving/repeater/issues/40) for a longer explanation for why we made this change.
 
 - Errors thrown by the executor now take priority over rejections passed to push. If a pushed promise rejects, the repeater will await the execution result and throw an error thrown by the executor instead of the rejected promise.
 
@@ -118,16 +118,16 @@ This release overhauls the `push` and `stop` promises and the `return` and `thro
 - Fixed pubsub using the wrong version of @repeaterjs/repeater.
 ## timers@0.3.0 - 2019-08-24
 ### Changed
-- Renamed all instances of `Channel` to `Repeater` (e.g. `Channel` to `Repeater`, `ChannelBuffer` to `RepeaterBuffer`). See [#18](https://github.com/repeaterjs/repeater/issues/18) for the rationale behind this name change.
+- Renamed all instances of `Channel` to `Repeater` (e.g. `Channel` to `Repeater`, `ChannelBuffer` to `RepeaterBuffer`). See [#18](https://github.com/bikeshaving/repeater/issues/18) for the rationale behind this name change.
 ## limiters@0.3.0 - 2019-08-24
 ### Changed
-- Renamed all instances of `Channel` to `Repeater` (e.g. `Channel` to `Repeater`, `ChannelBuffer` to `RepeaterBuffer`). See [#18](https://github.com/repeaterjs/repeater/issues/18) for the rationale behind this name change.
+- Renamed all instances of `Channel` to `Repeater` (e.g. `Channel` to `Repeater`, `ChannelBuffer` to `RepeaterBuffer`). See [#18](https://github.com/bikeshaving/repeater/issues/18) for the rationale behind this name change.
 ## pubsub@0.3.0 - 2019-08-24
 ### Changed
-- Renamed all instances of `Channel` to `Repeater` (e.g. `Channel` to `Repeater`, `ChannelBuffer` to `RepeaterBuffer`). See [#18](https://github.com/repeaterjs/repeater/issues/18) for the rationale behind this name change.
+- Renamed all instances of `Channel` to `Repeater` (e.g. `Channel` to `Repeater`, `ChannelBuffer` to `RepeaterBuffer`). See [#18](https://github.com/bikeshaving/repeater/issues/18) for the rationale behind this name change.
 ## repeater@2.0.0 - 2019-08-24
 ### Changed
-- Renamed all instances of `Channel` to `Repeater` (e.g. `Channel` to `Repeater`, `ChannelBuffer` to `RepeaterBuffer`). See [#18](https://github.com/repeaterjs/repeater/issues/18) for the rationale behind this name change.
+- Renamed all instances of `Channel` to `Repeater` (e.g. `Channel` to `Repeater`, `ChannelBuffer` to `RepeaterBuffer`). See [#18](https://github.com/bikeshaving/repeater/issues/18) for the rationale behind this name change.
 ## timers@0.2.1 - 2019-06-09
 - Fixed timers using the wrong version of @channel/channel.
 ## limiters@0.2.1 - 2019-06-09
@@ -137,7 +137,7 @@ This release overhauls the `push` and `stop` promises and the `return` and `thro
 - Fixed pubsub using the wrong version of @channel/channel.
 ## channel@1.0.0 - 2019-06-09
 ### Added
-- The `Channel` class now exposes the static methods `Channel.race`, `Channel.merge`, `Channel.zip` and `Channel.latest` [#4](https://github.com/repeaterjs/repeater/issues/4).
+- The `Channel` class now exposes the static methods `Channel.race`, `Channel.merge`, `Channel.zip` and `Channel.latest` [#4](https://github.com/bikeshaving/repeater/issues/4).
 ### Changed
 - The `close` and `stop` arguments passed to executor have been merged as the second argument.
 - The `stop` promise resolves to argument passed to `return` if `return` is called.
@@ -161,7 +161,7 @@ This release overhauls the `push` and `stop` promises and the `return` and `thro
 - throttler function now takes options instead of a number representing limit as the second arg.
 - semaphore and throttler will throw a RangeError if limit is less than 1.
 ### Fixed
-- throttler now uses a sliding window to limit [#1](https://github.com/repeaterjs/repeater/issues/1).
+- throttler now uses a sliding window to limit [#1](https://github.com/bikeshaving/repeater/issues/1).
 ## pubsub@0.2.0 - 2019-06-09
 ### Changed
 - Type definitions have changed slightly.
