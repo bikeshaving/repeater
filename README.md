@@ -20,7 +20,7 @@ The core `@repeaterjs/repeater` module has no dependencies, but requires the fol
   - `Symbol.iterator`
   - `Symbol.asyncIterator`
 
-In addition, repeaters are most useful when used via `async/await` and `for await…of` syntax. You can transpile your code with babel or typescript to support enviroments which lack these features.
+In addition, repeaters are most useful when used via `async/await` and `for await…of` syntax. You can transpile your code with babel or typescript to support environments which lack these features.
 
 ## Examples
 
