@@ -74,7 +74,7 @@ pre code { background: none; padding: 0; }
 .hero { text-align: center; padding: 5rem 1.5rem 3rem; max-width: 50rem; margin: 0 auto; }
 .hero h1 { font-size: 3.5rem; margin: 0; }
 .hero-tagline { font-size: 1.4rem; color: var(--muted); margin: 0.5rem 0 2rem; }
-.hero-actions { display: flex; gap: 1rem; justify-content: center; margin-bottom: 2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 2rem; }
 .button {
   display: inline-block; padding: 0.6rem 1.4rem; border-radius: 8px;
   background: var(--accent); color: #fff; font-weight: 600;
@@ -95,6 +95,7 @@ pre code { background: none; padding: 0; }
 }
 .footer div { display: flex; gap: 1.25rem; justify-content: center; margin-bottom: 0.5rem; }
 .footer a { color: var(--muted); }
+.footer small { display: block; }
 
 @media (max-width: 50rem) {
   .layout { flex-direction: column; }
